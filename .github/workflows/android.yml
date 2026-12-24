@@ -35,9 +35,10 @@ jobs:
         run: |
           unzip -o cyclops_android_project.zip -d source
 
-      - name: Verificar proyecto
+      - name: Verificar estructura
         run: |
-          find source -name settings.gradle -o -name settings.gradle.kts
+          ls -la source/cyclops_android_project
+          test -f source/cyclops_android_project/settings.gradle
 
       - name: Compilar APK
         run: |
@@ -48,3 +49,4 @@ jobs:
         with:
           name: Cyclops-vs-Doom-APK
           path: source/cyclops_android_project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
